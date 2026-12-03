@@ -41,21 +41,30 @@ const HabitForm = () => {
             </select>
 
             <button
-            onClick={()=>{
+            onClick={async()=>{
               if(!habitName.trim()){
                 return toast.error("Habit cannot be empty!")
               }
-              dispatch(addHabit({
-                id:Date.now(), 
-                userId: currentUser.id,
-                habitName:habitName,
-                category: category,
-                streak:0,
-                completedDates:[]
-              }))
+
+              if(!category){
+                return toast.error("Please select a category!")
+              }
+
+              try{
+                await dispatch(
+                  addHabit({
+                    habitName: habitName.trim(),
+                    category,
+                  })
+                ).unwrap()
+                
               setHabitName("");
-              setCategory("")
+              setCategory("");
+
               toast.success("Habit added successfully!")
+              } catch(error){
+                toast.error(error)
+              }
             }}
               className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg shadow transition transform hover:scale-105"
               type="button"
