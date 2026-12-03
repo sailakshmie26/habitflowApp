@@ -27,11 +27,10 @@ const Register = () => {
     
     try{
       await dispatch(register(formdata)).unwrap();
-      
-      toast.success("Registration successful. Please log in.");
+
       navigate("/");
     } catch(error){
-      toast.error(error || "Registration failed.")
+      console.log(error);
     }
     
   };

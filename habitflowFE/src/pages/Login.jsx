@@ -26,16 +26,10 @@ const Login = () => {
     try {
       await dispatch(loginUser(formdata)).unwrap();
 
-      toast.success("Logged in successfully!");
         navigate("/dashboard");
 
-        setFormdata({
-          email: "",
-          password:"",
-        })
-       
       }catch(error){
-        toast.error(error || "Login Failed!")
+       console.log(error)
     }
   }
 
