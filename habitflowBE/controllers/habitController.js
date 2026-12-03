@@ -1,10 +1,11 @@
 import Habit from "../models/Habit.js";
 
 const todayStr = () => {
-  const date = new Date();
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).pasStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0")
+  const today = new Date();
+
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).pasStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0")
 
   return `${year}-${month}-${day}`
 }
@@ -22,17 +23,16 @@ export const getHabits = async (req, res) => {
 
 export const createHabit = async (req, res) => {
   try {
-    const { title, description, frequency } = req.body;
+    const { habitName, category } = req.body;
 
-    if (!title) {
-      return res.status(400).json({ message: "Title is required" });
+    if (!habitName || !habitName.trim()) {
+      return res.status(400).json({ message: "Habit name is required" });
     }
 
     const habit = await Habit.create({
       user: req.user._id,
-      title,
-      description,
-      frequency,
+      habitName,
+      category,
     });
 
     res.status(201).json(habit);
@@ -52,10 +52,9 @@ export const updateHabit = async (req, res) => {
       return res.status(404).json({ message: "Habit not found" });
     }
 
-    const { title, description, frequency } = req.body;
-    if (title !== undefined) habit.title = title;
-    if (description !== undefined) habit.description = description;
-    if (frequency !== undefined) habit.frequency = frequency;
+    const { habitName, category } = req.body;
+    if (habitName !== undefined) habit.habitName = habitName;
+    if (category !== undefined) habit.category = category;
 
     await habit.save();
     res.json(habit);
@@ -94,12 +93,14 @@ export const toggleHabitLog = async (req, res) => {
     }
 
     const date = req.body.date || todayStr();
-    const existingIndex = habit.logs.findIndex((log) => log.date === date);
+    const alreadyCompleted = habit.completedDates.includes(date);
 
-    if (existingIndex >= 0) {
-      habit.logs.splice(existingIndex, 1);
+    if (alreadyCompleted) {
+      habit.completedDates = habit.completedDates.filter(
+        (d) => d!== date
+      )
     } else {
-      habit.logs.push({ date });
+      habit.completedDates.push(date);
     }
 
     await habit.save();
@@ -109,16 +110,15 @@ export const toggleHabitLog = async (req, res) => {
   }
 };
 
-// Returns { "2026-09-16": 3, ... } - no.of habits completed each day,
-// used to color the calendar heatmap on the dashboard
+// Habit Statistics
 export const getHabitStats = async (req, res) => {
   try {
     const habits = await Habit.find({ user: req.user._id });
     const counts = {};
 
     habits.forEach((habit) => {
-      habit.logs.forEach((log) => {
-        counts[log.date] = (counts[log.date] || 0) + 1;
+      habit.completedDates.forEach((date) => {
+        counts[date] = (counts[date] || 0) + 1;
       });
     });
 

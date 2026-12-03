@@ -18,6 +18,6 @@ router.post("/", createHabit);
 router.get("/stats", getHabitStats);
 router.put("/:id", updateHabit);
 router.delete("/:id", deleteHabit);
-router.post("/:id/toggle", toggleHabitLog);
+router.patch("/:id/toggle", toggleHabitLog);
 
 export default router;

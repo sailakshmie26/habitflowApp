@@ -1,19 +1,15 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import toast from "react-hot-toast";
-import api from "../../utils/api"
+import API from "../../utils/api"
 
 const storedUser = JSON.parse(localStorage.getItem('currentUser'))
 
-// const initialState = {
-//     users: storedUser || [] ,
-//     loggedinUser : currentUser || null
-// }
-
+//REGISTER
 export const register = createAsyncThunk(
     "users/register",
-    async (FormData, {rejectWithValue}) => {
+    async (formData, {rejectWithValue}) => {
         try {
-            const {data} = await api.post("/auth/register", formData)
+            const {data} = await API.post("/auth/register", formData)
             return data;
         } catch (error) {
             return rejectWithValue(
@@ -23,11 +19,12 @@ export const register = createAsyncThunk(
     }
 );
 
+//LOGIN
 export const loginUser = createAsyncThunk(
     "users/login",
     async(formData, {rejectWithValue}) => {
         try{
-            const {data} = await api.post("/auth/login", formData);
+            const {data} = await API.post("/auth/login", formData);
             return data;
         } catch (error){
             return rejectWithValue(
@@ -37,59 +34,69 @@ export const loginUser = createAsyncThunk(
     }
 )
 
+const initialState = {
+    loggedinUser: currentUser || null,
+    token: localStoregae.getItem("token") || null,
+    loading: false,
+}
+
 const authSlice = createSlice({
     name: 'users',
     initialState: {
-        users: [],
-        loggedinUser: storedUser || null,
-        token: localStorage.getItem("token") || null,
-        status: "idle",
-        error: null,
     },
     reducers: {
         logoutUser: (state) => {
-            localStorage.removeItem("token");
-            localStorage.removeItem("currentUser");
             state.loggedinUser = null;
             state.token = null;
-            state.status = "idle";
-            state.error = null;
+            
+            localStorage.removeItem("token");
+            localStorage.removeItem("currentUser");
+            
+            toast.success("Logged out succesfully!")
         },
        
     },
 
     extraReducers: (builder) => {
-        builder.addCase(loginUser.pending, (state) => {
-            state.status = "loading";
-            state.error = null;
+        builder
+        //REGISTER
+        .addCase(register.pending, (state) => {
+            state.loading = true;
+        })
+        .addCase(register.fulfilled, (state) => {
+            state.loading = false;
+            toast.success("User registered succesfully!")
+        })
+        .addCase(register.rejected, (state, action) => {
+            state.loading = false;
+            toast.error(action.payload);
+        })
+
+        //LOGIN
+        .addCase(loginUser.pending, (state) => {
+            state.loading = true;
         })
         .addCase(loginUser.fulfilled, (state, action) => {
-            state.status = "succeeded";
+            state.loading = false;
+
             state.loggedinUser = {
-                _id: action.payload._id,
-                name: action.payload.name,
+                id: action.payload._id,
+                username: action.payload.name,
                 email: action.payload.email,
+                city: action.payload.city,
             };
             state.token = action.payload.token;
 
-            localStorage.setItem("curentUser", JSON.stringify(state.loggedinUser));
             localStorage.setItem("token", action.payload.token);
+            localStorage.setItem("currentUser", JSON.stringify(state.loggedinUser));
+
+            toast.success("Logged in successfully!")
         })
+
         .addCase(loginUser.rejected, (state,action) => {
-            state.status = "loading";
-            state.error = action.payload;
-        })
-        .addCase(register.pending, (state) => {
-            state.status = "loading";
-            state.error = null;
-        })
-        .addCase(register.fulfilled, (state) => {
-            state.status = "success";
-        })
-        .addCase(register.rejected, (state, action) => {
-            state.status = "failed";
-            state.error = action.payload;
-        })
+            state.loading = false;
+            toast.error(action.payload);
+        })  
     }
 })
 
