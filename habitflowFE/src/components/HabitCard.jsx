@@ -1,71 +1,42 @@
-import Calendar from "react-calendar";
-import "react-calendar/dist/Calendar.css";
-import { useSelector } from "react-redux";
-import { useState } from "react";
+const todayStr = () => new Date().toISOString().slice(0, 10);
 
-const HabitCalendar = () => {
-  const [selectedDate, setSelectedDate] = useState(null);
-  const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-  const allHabits = useSelector((state) => state.habits.habits);
-  const habits = allHabits.filter((habit) => habit.userId === currentUser?.id);
-  const completedDates = habits.flatMap((habit) => habit.completedDates || []);
-  const dateCounts = {}
-  completedDates.forEach(date =>{
-    if(dateCounts[date]){
-      dateCounts[date]++
-    }else {
-      dateCounts[date] = 1
-    }
-  })
+function HabitCard({ habit, onToggle, onDelete }) {
+  const doneToday = habit.logs.some((log) => log.date === todayStr());
+  const streak = habit.logs.length;
 
-  const tileClassName = ({ date, view }) => {
-    if (view === "month") {
-      const d =
-        date.getFullYear() +
-        "-" +
-        String(date.getMonth() + 1).padStart(2, "0") +
-        "-" +
-        String(date.getDate()).padStart(2, "0");
-
-      const count = dateCounts[d]
-
-      if(count === 1) return "level1"
-      if(count === 2) return "level2"
-      if(count >= 3) return "level3"
-    }
-  };
-
-  const handleClickDay = (date) => {
-    const d =
-      date.getFullYear() +
-      "-" +
-      String(date.getMonth() + 1).padStart(2, "0") +
-      "-" +
-      String(date.getDate()).padStart(2, "0");
-    setSelectedDate(d);
-  };
   return (
-    <div className="bg-green-50 p-6 rounded-lg shadow mt-6">
-      <h2 className="text-xl font-bold text-purple-900 mb-4">
-        Habit Check-in Calendar
-      </h2>
-
-      <Calendar tileClassName={tileClassName} onClickDay={handleClickDay} />
-
-      {selectedDate && (
-        <div className="mt-4 p-4 bg-white rounded shadow">
-          <h3 className=" text-green-900 font-semibold mb-2">
-            Habits completed on {selectedDate}
-          </h3>
-          {habits
-            .filter((habit) => habit.completedDates?.includes(selectedDate))
-            .map((habit) => (
-              <p key={habit.id}>✅{habit.habitName}</p>
-            ))}
+    <div className="flex items-center justify-between bg-white border border-[#DCE3DC] rounded-xl px-4 py-3">
+      <div className="flex items-center gap-3">
+        <button
+          onClick={() => onToggle(habit._id)}
+          aria-label={doneToday ? "Mark as not done today" : "Mark as done today"}
+          className={`h-8 w-8 shrink-0 rounded-full border-2 flex items-center justify-center transition-colors ${
+            doneToday
+              ? "bg-[#16A34A] border-[#16A34A] text-white"
+              : "border-[#DCE3DC] text-transparent hover:border-[#16A34A]"
+          }`}
+        >
+          ✓
+        </button>
+        <div>
+          <p className="text-sm font-medium text-[#1C2620]">{habit.title}</p>
+          {habit.description && (
+            <p className="text-xs text-[#5B6B5F]">{habit.description}</p>
+          )}
+          <p className="text-xs text-[#5B6B5F] mt-0.5">
+            {streak} {streak === 1 ? "day" : "days"} logged · {habit.frequency}
+          </p>
         </div>
-      )}
+      </div>
+
+      <button
+        onClick={() => onDelete(habit._id)}
+        className="text-xs text-[#5B6B5F] hover:text-red-600 transition-colors"
+      >
+        Remove
+      </button>
     </div>
   );
-};
+}
 
-export default HabitCalendar;
+export default HabitCard;

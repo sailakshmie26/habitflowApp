@@ -22,10 +22,18 @@ const Register = () => {
     setFormdata((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    dispatch(register(formdata));
-    navigate("/");
+    
+    try{
+      await dispatch(register(formdata)).unwrap();
+      
+      toast.success("Registration successful. Please log in.");
+      navigate("/");
+    } catch(error){
+      toast.error(error || "Registration failed.")
+    }
+    
   };
 
 return (

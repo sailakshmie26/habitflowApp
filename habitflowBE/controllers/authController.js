@@ -1,29 +1,32 @@
 import User from "../models/User.js";
 import generateToken from "../utils/generateToken.js";
 
+
+//REGISTER
 export const registerUser = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { username, email, password, city } = req.body;
 
-    if (!name || !email || !password) {
+    if (!username || !email || !password) {
       return res
         .status(400)
         .json({ message: "Please provide name, email and password" });
     }
 
-    const existingUser = await User.findOne({ email });
+    const existingUser = await User.findOne({ email: email.toLowerCase(), });
     if (existingUser) {
       return res
         .status(400)
-        .json({ message: "An account with this email already exists" });
+        .json({ message: "Email already registered" });
     }
 
-    const user = await User.create({ name, email, password });
+    const user = await User.create({ username, email, password, city });
 
     res.status(201).json({
       _id: user._id,
-      name: user.name,
+      username: user.username,
       email: user.email,
+      city: user.city,
       token: generateToken(user._id),
     });
   } catch (error) {
@@ -31,6 +34,7 @@ export const registerUser = async (req, res) => {
   }
 };
 
+//LOGIN
 export const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -41,7 +45,7 @@ export const loginUser = async (req, res) => {
         .json({ message: "Please provide email and password" });
     }
 
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ email:email.toLowerCase() });
 
     if (!user || !(await user.matchPassword(password))) {
       return res.status(401).json({ message: "Invalid email or password" });
@@ -49,8 +53,9 @@ export const loginUser = async (req, res) => {
 
     res.json({
       _id: user._id,
-      name: user.name,
+      username: user.username,
       email: user.email,
+      city: user.city,
       token: generateToken(user._id),
     });
   } catch (error) {
@@ -58,6 +63,7 @@ export const loginUser = async (req, res) => {
   }
 };
 
+// GET LOGGED-IN USER
 export const getMe = async (req, res) => {
   res.json(req.user);
 };

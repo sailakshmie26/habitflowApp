@@ -5,6 +5,7 @@ import { useDispatch } from "react-redux";
 import {loginUser} from '../features/auth/authSlice'
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import toast from "react-hot-toast"
 
 const Login = () => {
   const [formdata, setFormdata] = useState({
@@ -20,18 +21,22 @@ const Login = () => {
   setFormdata((prev) => ({...prev,[name]:value}))
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    dispatch(loginUser(formdata));
-    const user = JSON.parse(localStorage.getItem("currentUser"))
-    if(user ){
-      navigate('/dashboard')
+    try {
+      await dispatch(loginUser(formdata)).unwrap();
+
+      toast.success("Logged in successfully!");
+        navigate("/dashboard");
+
+        setFormdata({
+          email: "",
+          password:"",
+        })
+       
+      }catch(error){
+        toast.error(error || "Login Failed!")
     }
- 
-    setFormdata({
-      email:'',
-      password:"",
-    })
   }
 
   return (

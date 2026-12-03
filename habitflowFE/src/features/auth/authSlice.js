@@ -1,54 +1,97 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import toast from "react-hot-toast";
+import api from "../../utils/api"
 
-const storedUser = JSON.parse(localStorage.getItem('storedUser'))
-const currentUser = JSON.parse(localStorage.getItem('currentUser'))
+const storedUser = JSON.parse(localStorage.getItem('currentUser'))
 
-const initialState = {
-    users: storedUser || [] ,
-    loggedinUser : currentUser || null
-}
+// const initialState = {
+//     users: storedUser || [] ,
+//     loggedinUser : currentUser || null
+// }
+
+export const register = createAsyncThunk(
+    "users/register",
+    async (FormData, {rejectWithValue}) => {
+        try {
+            const {data} = await api.post("/auth/register", formData)
+            return data;
+        } catch (error) {
+            return rejectWithValue(
+                error.response?.data?.message || "Registration failed"
+            )
+        }
+    }
+);
+
+export const loginUser = createAsyncThunk(
+    "users/login",
+    async(formData, {rejectWithValue}) => {
+        try{
+            const {data} = await api.post("/auth/login", formData);
+            return data;
+        } catch (error){
+            return rejectWithValue(
+                error.response?.data?.message || "Login failed"
+            )
+        }
+    }
+)
 
 const authSlice = createSlice({
     name: 'users',
-    initialState,
-    reducers:{
-       register:(state, action)=>{
-        const {email, username} = action.payload;
-        const existingUser = state.users.find((x)=>{
-           return x.email === email
-        })
-        if(existingUser){
-            toast.error("This email is already registered, please login.")
-            return;
-        }
-        state.users.push({id:Date.now(),...action.payload})
-        localStorage.setItem('storedUser', JSON.stringify(state.users))
-        toast.success("User registered.")
+    initialState: {
+        users: [],
+        loggedinUser: storedUser || null,
+        token: localStorage.getItem("token") || null,
+        status: "idle",
+        error: null,
+    },
+    reducers: {
+        logoutUser: (state) => {
+            localStorage.removeItem("token");
+            localStorage.removeItem("currentUser");
+            state.loggedinUser = null;
+            state.token = null;
+            state.status = "idle";
+            state.error = null;
         },
-       loginUser: (state, action)=>{
-        const {email, password} = action.payload;
-        const existingUser = state.users.find((x)=>{
-            return x.email === email
-        })
-        if(!existingUser){
-            return toast.error("No user found with this email! Please register.")
-        }
-        if(existingUser.password !== password){
-            return toast.error("Invalid credentials!")
-        }
-        state.loggedinUser = existingUser
-        localStorage.setItem('currentUser', JSON.stringify(state.loggedinUser))
-        toast.success("Logged in successfully!")
-       },
-       logoutUser: (state)=>{    
-         localStorage.removeItem("currentUser")
-         state.loggedinUser = null;
-         toast.success("Logged out!")
-       }
        
+    },
+
+    extraReducers: (builder) => {
+        builder.addCase(loginUser.pending, (state) => {
+            state.status = "loading";
+            state.error = null;
+        })
+        .addCase(loginUser.fulfilled, (state, action) => {
+            state.status = "succeeded";
+            state.loggedinUser = {
+                _id: action.payload._id,
+                name: action.payload.name,
+                email: action.payload.email,
+            };
+            state.token = action.payload.token;
+
+            localStorage.setItem("curentUser", JSON.stringify(state.loggedinUser));
+            localStorage.setItem("token", action.payload.token);
+        })
+        .addCase(loginUser.rejected, (state,action) => {
+            state.status = "loading";
+            state.error = action.payload;
+        })
+        .addCase(register.pending, (state) => {
+            state.status = "loading";
+            state.error = null;
+        })
+        .addCase(register.fulfilled, (state) => {
+            state.status = "success";
+        })
+        .addCase(register.rejected, (state, action) => {
+            state.status = "failed";
+            state.error = action.payload;
+        })
     }
 })
 
-export const {register, loginUser, logoutUser} = authSlice.actions;
+export const {logoutUser} = authSlice.actions;
 export default authSlice.reducer;

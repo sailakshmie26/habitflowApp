@@ -3,7 +3,7 @@ import HabitForm from "../components/HabitForm";
 import HabitCard from "../components/HabitCard";
 import DashboardStats from "../components/DashboardStats";
 import ProgressChart from "../components/ProgressChart";
-import AISuggestions from "../components/AISuggestions";
+// import AISuggestions from "../components/AISuggestions";
 import Footer from "../components/Footer";
 import { useSelector } from "react-redux";
 import HabitCalendar from "../components/HabitCalendar";
@@ -32,7 +32,7 @@ const Dashboard = () => {
           <div className="space-y-6 mt-8">
             <DashboardStats />
             <AchievementBadges />
-            <AISuggestions />
+            {/* <AISuggestions /> */}
           </div>
         </div>
       </div>

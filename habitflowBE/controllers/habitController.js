@@ -1,6 +1,13 @@
 import Habit from "../models/Habit.js";
 
-const todayStr = () => new Date().toISOString().slice(0, 10);
+const todayStr = () => {
+  const date = new Date();
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).pasStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0")
+
+  return `${year}-${month}-${day}`
+}
 
 export const getHabits = async (req, res) => {
   try {
@@ -74,7 +81,7 @@ export const deleteHabit = async (req, res) => {
   }
 };
 
-// Toggle whether a habit is marked done for a given date (defaults to today)
+// Toggle whether a habit is marked done for a given date (default-today)
 export const toggleHabitLog = async (req, res) => {
   try {
     const habit = await Habit.findOne({
@@ -102,7 +109,7 @@ export const toggleHabitLog = async (req, res) => {
   }
 };
 
-// Returns { "2026-09-16": 3, ... } - how many habits were completed each day,
+// Returns { "2026-09-16": 3, ... } - no.of habits completed each day,
 // used to color the calendar heatmap on the dashboard
 export const getHabitStats = async (req, res) => {
   try {

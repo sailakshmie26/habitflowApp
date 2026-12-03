@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-// One entry per day a habit was marked done, e.g. "2026-09-16"
+// One entry per day a habit was marked done
 const logSchema = new mongoose.Schema(
   {
     date: { type: String, required: true },
@@ -18,7 +18,7 @@ const habitSchema = new mongoose.Schema(
     title: { type: String, required: true, trim: true },
     description: { type: String, trim: true, default: "" },
     frequency: { type: String, enum: ["daily", "weekly"], default: "daily" },
-    logs: [logSchema],
+    logs: { type: [logSchema], default: []},
   },
   { timestamps: true }
 );
