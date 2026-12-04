@@ -1,4 +1,4 @@
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { addHabit } from "../features/habits/habitSlice";
 import { useState } from "react";
 import toast from "react-hot-toast";
@@ -6,9 +6,7 @@ import toast from "react-hot-toast";
 const HabitForm = () => {
   const [habitName, setHabitName] = useState("");
   const [category, setCategory] = useState("")
-  const currentUser = useSelector((state) => state.users.loggedinUser)
   const dispatch = useDispatch();
-  const habits = useSelector(state => state.habits.habits)
   return (
     <>
       <div>
@@ -18,7 +16,7 @@ const HabitForm = () => {
         <form className="w-full max-w-md">
           <div className="flex gap-2">
             <input
-            onInput={(e)=> setHabitName(e.target.value)}
+            onChange={(e)=> setHabitName(e.target.value)}
             value={habitName}
               className="flex-1 px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
               type="text"
@@ -38,6 +36,7 @@ const HabitForm = () => {
               <option value="Mindfulness">Mindfulness</option>
               <option value="Finance">Finance</option>
               <option value="Personal">Personal</option>
+              <option value="Other">Other</option>
             </select>
 
             <button
@@ -73,7 +72,8 @@ const HabitForm = () => {
             </button>
             <button
             onClick={()=>{
-              setHabitName("")
+              setHabitName("");
+              setCategory("");
             }}
               className="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-lg transition transform hover:scale-105"
               type="button"

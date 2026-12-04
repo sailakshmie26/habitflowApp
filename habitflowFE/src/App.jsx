@@ -26,8 +26,6 @@ function App() {
         />
 
         <Route path="*" element={<NotFound />} />
-
-        <Route path="/logout" element={<Login />} />
       </Routes>
     </>
   );

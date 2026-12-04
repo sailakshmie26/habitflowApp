@@ -28,7 +28,7 @@ export const calculateStreak = (completedDates) => {
 
     let streak = 0;
 
-    let expectedDate = newDate(
+    let expectedDate = new Date(
         dates[0] + "T12:00:00"
     );
 
