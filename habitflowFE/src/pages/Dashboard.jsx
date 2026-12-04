@@ -10,14 +10,17 @@ import HabitCalendar from "../components/HabitCalendar";
 import { fetchHabits } from "../features/habits/habitSlice";
 import AchievementBadges from "../components/AchievementBadges";
 
+
+const Dashboard = () => {
+  
 const dispatch = useDispatch();
+
+const loggedinUser = useSelector((state) => state.users.loggedinUser);
 
 useEffect(() => {
   dispatch(fetchHabits())
 }, [dispatch])
 
-const Dashboard = () => {
-  const loggedinUser = useSelector((state) => state.users.loggedinUser);
   return (
     <>
       <Navbar />

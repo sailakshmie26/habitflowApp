@@ -1,8 +1,14 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import toast from "react-hot-toast";
 import API from "../../utils/api"
 
 const storedUser = JSON.parse(localStorage.getItem('currentUser'))
+
+const initialState = {
+    loggedinUser: storedUser || null,
+    token: localStorage.getItem("token") || null,
+    loading: false,
+    error: null,
+}
 
 //REGISTER
 export const register = createAsyncThunk(
@@ -34,16 +40,10 @@ export const loginUser = createAsyncThunk(
     }
 )
 
-const initialState = {
-    loggedinUser: currentUser || null,
-    token: localStoregae.getItem("token") || null,
-    loading: false,
-}
 
 const authSlice = createSlice({
     name: 'users',
-    initialState: {
-    },
+    initialState,
     reducers: {
         logoutUser: (state) => {
             state.loggedinUser = null;
@@ -52,7 +52,6 @@ const authSlice = createSlice({
             localStorage.removeItem("token");
             localStorage.removeItem("currentUser");
             
-            toast.success("Logged out succesfully!")
         },
        
     },
@@ -65,11 +64,9 @@ const authSlice = createSlice({
         })
         .addCase(register.fulfilled, (state) => {
             state.loading = false;
-            toast.success("User registered succesfully!")
         })
         .addCase(register.rejected, (state, action) => {
             state.loading = false;
-            toast.error(action.payload);
         })
 
         //LOGIN
@@ -81,7 +78,7 @@ const authSlice = createSlice({
 
             state.loggedinUser = {
                 id: action.payload._id,
-                username: action.payload.name,
+                username: action.payload.username,
                 email: action.payload.email,
                 city: action.payload.city,
             };
@@ -89,13 +86,10 @@ const authSlice = createSlice({
 
             localStorage.setItem("token", action.payload.token);
             localStorage.setItem("currentUser", JSON.stringify(state.loggedinUser));
-
-            toast.success("Logged in successfully!")
         })
 
         .addCase(loginUser.rejected, (state,action) => {
             state.loading = false;
-            toast.error(action.payload);
         })  
     }
 })
