@@ -13,14 +13,20 @@ export const registerUser = async (req, res) => {
         .json({ message: "Please provide name, email and password" });
     }
 
-    const existingUser = await User.findOne({ email: email.toLowerCase(), });
+    const normalizedEmail = email.trim().toLowerCase()
+
+    const existingUser = await User.findOne({ email: normalizedEmail, });
     if (existingUser) {
       return res
         .status(400)
         .json({ message: "Email already registered" });
     }
 
-    const user = await User.create({ username, email, password, city });
+    const user = await User.create({ 
+      username: username.trim(), 
+      email: normalizedEmail,
+      password, 
+      city, });
 
     res.status(201).json({
       _id: user._id,

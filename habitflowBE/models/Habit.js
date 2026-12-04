@@ -15,10 +15,24 @@ const habitSchema = new mongoose.Schema(
       ref: "User",
       required: true,
     },
-    habitName: { type: String, required: true, trim: true },
-    category: { type: String, trim: true, default: "" },
-    completedDates: { type: String, enum: ["daily", "weekly"], default: "daily" },
-    logs: { type: [logSchema], default: []},
+    habitName: 
+    { type: String, 
+      required: true, 
+      trim: true },
+
+    category: 
+    { type: String, 
+      trim: true, 
+      default: "" },
+
+    frequency: {
+      type: String,
+      enum: ["daily", "weekly"],
+      default: "daily",
+    },
+
+    logs: 
+    { type: [logSchema], default: []},
     
   },
   { timestamps: true }

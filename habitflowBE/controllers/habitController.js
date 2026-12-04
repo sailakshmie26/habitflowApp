@@ -4,8 +4,8 @@ const todayStr = () => {
   const today = new Date();
 
   const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).pasStart(2, "0");
-  const day = String(today.getDate()).padStart(2, "0")
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
 
   return `${year}-${month}-${day}`
 }
@@ -93,14 +93,15 @@ export const toggleHabitLog = async (req, res) => {
     }
 
     const date = req.body.date || todayStr();
-    const alreadyCompleted = habit.completedDates.includes(date);
+    const existingIndex = habit.logs.findIndex(
+      (log) => log.date === date);
 
-    if (alreadyCompleted) {
-      habit.completedDates = habit.completedDates.filter(
-        (d) => d!== date
-      )
+    if (existingIndex >= 0) {
+      //remove the date if already completed
+      habit.logs.splice(existingIndex, 1);
     } else {
-      habit.completedDates.push(date);
+      //add the date if not completed
+      habit.logs.push({date});
     }
 
     await habit.save();
@@ -117,8 +118,8 @@ export const getHabitStats = async (req, res) => {
     const counts = {};
 
     habits.forEach((habit) => {
-      habit.completedDates.forEach((date) => {
-        counts[date] = (counts[date] || 0) + 1;
+      habit.logs.forEach((log) => {
+        counts[log.date] = (counts[log.date] || 0) + 1;
       });
     });
 
