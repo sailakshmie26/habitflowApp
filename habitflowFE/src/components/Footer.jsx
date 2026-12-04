@@ -10,7 +10,7 @@ const Footer = () => {
       src={habitFlowAPPIcon} alt="HabitflowAPPIcon"/>
       HABIT FLOW
     </h5>
-    <p className="text-sm text-gray-500 mt-2">© 2026 HabitFlow. Made with ❤️ for habit builders by Sailakshmie</p>
+    <p className="text-sm text-gray-500 mt-2">© 2026 HabitFlow. Made with ❤️ for habit builders by Sailakshmie.</p>
   </footer>
 );
 };
