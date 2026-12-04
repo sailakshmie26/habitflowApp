@@ -65,7 +65,7 @@ const HabitForm = () => {
                 toast.error(error)
               }
             }}
-              className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg shadow transition transform hover:scale-105"
+              className="bg-blue-400 hover:bg-blue-800 text-white px-4 py-2 rounded-lg shadow transition hover:scale-105"
               type="button"
             >
               Add
@@ -75,7 +75,7 @@ const HabitForm = () => {
               setHabitName("");
               setCategory("");
             }}
-              className="bg-gray-200 hover:bg-gray-300 px-4 py-2 rounded-lg transition transform hover:scale-105"
+              className="bg-gray-400 hover:bg-gray-300 px-4 py-2 rounded-lg transition hover:scale-105"
               type="button"
             >
               Cancel

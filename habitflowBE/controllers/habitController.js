@@ -93,15 +93,14 @@ export const toggleHabitLog = async (req, res) => {
     }
 
     const date = req.body.date || todayStr();
-    const existingIndex = habit.logs.findIndex(
-      (log) => log.date === date);
+    
+    if (habit.completedDates.includes(date)) {
+      habit.completedDates = habit.completedDates.filter(
+        (completedDate) => completedDate !== date
+      );
 
-    if (existingIndex >= 0) {
-      //remove the date if already completed
-      habit.logs.splice(existingIndex, 1);
     } else {
-      //add the date if not completed
-      habit.logs.push({date});
+      habit.completedDates.push(date);
     }
 
     await habit.save();
@@ -118,8 +117,8 @@ export const getHabitStats = async (req, res) => {
     const counts = {};
 
     habits.forEach((habit) => {
-      habit.logs.forEach((log) => {
-        counts[log.date] = (counts[log.date] || 0) + 1;
+      habit.completedDates.forEach((date) => {
+        counts[date] = (counts[date] || 0) + 1;
       });
     });
 

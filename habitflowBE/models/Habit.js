@@ -1,12 +1,5 @@
 import mongoose from "mongoose";
 
-// One entry per day a habit was marked done
-const logSchema = new mongoose.Schema(
-  {
-    date: { type: String, required: true },
-  },
-  { _id: false }
-);
 
 const habitSchema = new mongoose.Schema(
   {
@@ -31,8 +24,8 @@ const habitSchema = new mongoose.Schema(
       default: "daily",
     },
 
-    logs: 
-    { type: [logSchema], default: []},
+    completedDates: { 
+      type: [String], default: []},
     
   },
   { timestamps: true }

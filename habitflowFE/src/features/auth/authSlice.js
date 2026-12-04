@@ -34,7 +34,7 @@ export const loginUser = createAsyncThunk(
             return data;
         } catch (error){
             return rejectWithValue(
-                error.response?.data?.message || "Login failed"
+                error.response?.data?.message || "Incorrect email or password"
             )
         }
     }
@@ -48,11 +48,15 @@ const authSlice = createSlice({
         logoutUser: (state) => {
             state.loggedinUser = null;
             state.token = null;
+            state.error = null;
             
             localStorage.removeItem("token");
             localStorage.removeItem("currentUser");
             
         },
+        clearError: (state) => {
+            state.error = null;
+        }
        
     },
 
@@ -61,20 +65,24 @@ const authSlice = createSlice({
         //REGISTER
         .addCase(register.pending, (state) => {
             state.loading = true;
+            state.error = null;
         })
         .addCase(register.fulfilled, (state) => {
             state.loading = false;
         })
         .addCase(register.rejected, (state, action) => {
             state.loading = false;
+            state.error = action.payload;
         })
 
         //LOGIN
         .addCase(loginUser.pending, (state) => {
             state.loading = true;
+            state.error = null;
         })
         .addCase(loginUser.fulfilled, (state, action) => {
             state.loading = false;
+            state.error = null;
 
             state.loggedinUser = {
                 id: action.payload._id,
@@ -90,6 +98,7 @@ const authSlice = createSlice({
 
         .addCase(loginUser.rejected, (state,action) => {
             state.loading = false;
+            state.error = action.payload;
         })  
     }
 })

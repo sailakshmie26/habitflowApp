@@ -48,15 +48,15 @@ return (
     return(
     <div
     key={habit.id}
-    className="flex items-center justify-between bg-white border rounded-xl px-4 py-3 shadow-cm"
+    className="flex items-center justify-between bg-yellow-50 border rounded-xl px-4 py-3 shadow-cm"
     >
     <div className="flex items-center gap-3">
     <button
     onClick={() => handleToggle(habit)}
     className={`h-8 w-8 rounded-full border-2 ${
       doneToday
-      ? "bg-green-600 text-white border-green-600"
-      : "border-grey-300"
+      ? "bg-green-400 text-white border-green-900"
+      : "border-green-900"
     }`}
     >
     ✓
@@ -79,7 +79,7 @@ return (
 
   <button
   onClick={() => dispatch(deleteHabit(habit.id))}
-  className="text-sm text-red-500 hover:text-red-700">
+  className="ms-3 text-sm h-8 w-20 rounded-full border bg-red-50 font-semibold text-red-900 hover:text-red-700">
     Remove
   </button>
   </div>

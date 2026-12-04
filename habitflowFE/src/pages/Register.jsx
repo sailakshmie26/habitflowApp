@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { register } from "../features/auth/authSlice";
-import habitFlowIcon from "../assets/habitFlowIcon.png";
+import habitFlowAPPIcon from "../assets/habitFlowAPPIcon.png";
 import { Link } from "react-router-dom";
 
 const Register = () => {
@@ -49,8 +49,8 @@ return (
     </h1>
     <p className="flex text-gray-600 text-lg max-w-md">
       <img
-      src={habitFlowIcon}
-      alt="HabitFlowIcon"
+      src={habitFlowAPPIcon}
+      alt="HabitFlowAPPIcon"
       className="w-20 mx:w-24 mx-auto md:mx-0 transform hover:scale-110 transition"
     />
     Build Consistency. Track Progress. Become unstoppable.</p>
