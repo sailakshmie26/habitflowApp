@@ -10,7 +10,7 @@ const formatHabit = (habit) => ({
    habitName: habit.habitName,
    category: habit.category,
    completedDates: habit.completedDates || [],
-   streak:0,
+   streak:calculateStreak(habit.completedDates || []),
 
 })
 

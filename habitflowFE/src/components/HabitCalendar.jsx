@@ -5,7 +5,7 @@ import { useState } from "react";
 
 const HabitCalendar = () => {
   const [selectedDate, setSelectedDate] = useState(null);
-  const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+  const currentUser = useSelector((state) => state.users.loggedinUser);
   const allHabits = useSelector((state) => state.habits.habits);
   const habits = allHabits.filter((habit) => habit.userId === currentUser?.id);
   const completedDates = habits.flatMap((habit) => habit.completedDates || []);

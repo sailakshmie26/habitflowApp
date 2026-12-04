@@ -10,7 +10,7 @@ import { getCompletionPercentage } from "../utils/analytics";
   }
 
 const DashboardStats = () => {
-  const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+  const currentUser = useSelector((state) => state.users.loggedinUser);
   const allHabits = useSelector(state => state.habits.habits)
   const habits = allHabits.filter(
     habit => habit.userId === currentUser?.id
