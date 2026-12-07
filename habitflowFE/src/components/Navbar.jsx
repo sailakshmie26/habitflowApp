@@ -15,42 +15,43 @@ const Navbar = () => {
   };
 
   return (
-    <>
-      <div className="sticky top-0 z-50 flex justify-between items-center px-8 bg-white shadow-sm">
-        <div className="flex items-center gap-3">
-          <img
-            src={habitFlowAPPIcon}
-            alt="HabitFlowAPPIcon"
-            className="w-10 h-10 hover:scale-110 transition"
-          />
-          <h1 className="text-2xl text-purple-900 font-bold tracking-wide">HABIT FLOW</h1>
-        </div>
-
-        <div className="flex gap-3 text-xl py-5">
-          {location.pathname === '/' && (
-            <Link to={'/register'}>
-              <button className="bg-purple-900 hover:bg-purple-500 text-white font-medium text-base py-2 px-5 rounded-full transition hover:scale-105">
-                REGISTER
-              </button>
-            </Link>
-          )}
-          {location.pathname === '/register' && (
-            <Link to={'/'}>
-              <button className="bg-purple-900 hover:bg-purple-500 text-white font-medium text-base py-2 px-5 rounded-full transition hover:scale-105">
-                LOGIN
-              </button>
-            </Link>
-          )}
-          {location.pathname.startsWith("/dashboard") && loggedinUser && (
-            <button
-            onClick={handleLogout}
-            className="bg-purple-900 hover:bg-purple-500 text-white font-medium text-base py-2 px-5 rounded-full transition hover:scale-105">
-              LOGOUT
-            </button>
-          )}
-        </div>
+    <div className="sticky top-0 z-50 flex justify-between items-center gap-2 px-3 sm:px-6 md:px-8 py-3 bg-white shadow-sm">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+        <img
+          src={habitFlowAPPIcon}
+          alt="HabitFlowAPPIcon"
+          className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 hover:scale-110 transition"
+        />
+        <h1 className="text-lg sm:text-xl md:text-2xl text-purple-900 font-bold tracking-wide">
+          HABIT FLOW
+        </h1>
       </div>
-    </>
+
+      <div className="flex items-center gap-2">
+        {location.pathname === "/" && (
+          <Link to={"/register"}>
+            <button className="bg-purple-900 hover:bg-purple-500 text-white font-medium text-xs sm:text-sm py-2 px-3 sm:px-5 rounded-full transition">
+              REGISTER
+            </button>
+          </Link>
+        )}
+        {location.pathname === "/register" && (
+          <Link to={"/"}>
+            <button className="bg-purple-900 hover:bg-purple-500 text-white font-medium text-xs sm:text-sm py-2 px-3 sm:px-5 rounded-full transition">
+              LOGIN
+            </button>
+          </Link>
+        )}
+        {location.pathname.startsWith("/dashboard") && loggedinUser && (
+          <button
+            onClick={handleLogout}
+            className="bg-purple-900 hover:bg-purple-500 text-white font-medium text-xs sm:text-sm py-2 px-3 sm:px-5 rounded-full transition"
+          >
+            LOGOUT
+          </button>
+        )}
+      </div>
+    </div>
   );
 };
 

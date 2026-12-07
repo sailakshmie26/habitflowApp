@@ -36,14 +36,14 @@ const Login = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
-      <main className="flex-1 flex items-center justify-center px-6 py-10 bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-100">
-      <div className="grid md:grid-cols-2 gap-10 items-center max-w-6xl w-full">
+      <main className="flex-1 flex items-center justify-center px-4 py-8 sm:px-6 sm:py-10 bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-100">
+      <div className="grid md:grid-cols-2 gap-8 md:gap-10 items-center max-w-6xl w-full">
       <div className="text-center md:text-left space-y-6">
-        <h1 className="text-4xl md:text-5xl font-bold text-gray-800 leading-tight">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 leading-tight">
           Welcome back to
         <span className="text-purple-900"> Habit Flow.</span>
         </h1>
-        <p className="text-gray-600 text-lg font-semibold">
+        <p className="text-gray-600 text-base sm:text-lg font-semibold">
           Continue your journey. Stay consistent. Stay unstoppable.
         </p>
 
@@ -59,7 +59,7 @@ const Login = () => {
        <form
        onSubmit={handleSubmit}
        action="" 
-       className="w-full max-w-sm justify-self-center bg-white/80 backdrop-blur-md rounded-3xl shadow-xl border border-white/50 p-8 space-y-5 font-semibold"
+       className="w-full max-w-sm justify-self-center bg-white/80 backdrop-blur-md rounded-3xl shadow-xl border border-white/50 p-5 sm:p-8 space-y-5 font-semibold"
        >
       
        <h2 className="text-2xl font-bold text-center text-purple-900">
@@ -70,7 +70,7 @@ const Login = () => {
         onChange={handleInput}
         value={formdata.email}
         name="email"
-        className="w-full p-3 border rounded-lg font-normal focus:outline-none focus:ring-2 focus:ring-purple-400" 
+        className="w-full max-w-sm justify-self-center bg-white/80 backdrop-blur-md rounded-3xl border border-white/50 p-5 sm:p-8 space-y-5 font-semibold focus:outline-none focus:ring-2 focus:ring-purple-400" 
         type="email" placeholder="Email"/>
 
         <input 

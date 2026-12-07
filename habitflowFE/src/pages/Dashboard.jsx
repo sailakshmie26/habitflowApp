@@ -24,22 +24,22 @@ useEffect(() => {
   return (
     <>
       <Navbar />
-      <div className="max-w-7xl mx-auto p-6 bg-gray-50 min-h-screen">
-        <h2 className="text-2xl text-gray-900 font-bold mb-6">
+      <div className="w-full max-w-7xl mx-auto px-3 p-5 sm:px-6 sm:py-6 bg-gray-50 min-h-screen">
+        <h2 className="text-xl sm:text-2xl text-gray-900 font-bold mb-5 sm:mb-6">
           Hello{" "}
           <span className="text-purple-900">{loggedinUser.username}!</span>👋
         </h2>
 
         <HabitForm />
 
-        <div className="grid md:grid-cols-3 gap-6 mt-6">
-          <div className="md:col-span-2 space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mt-6">
+          <div className="md:col-span-2 space-y-5 sm:space-y-6 min-w-0">
             <HabitCard />
             <ProgressChart />
             <HabitCalendar />
           </div>
 
-          <div className="space-y-6 mt-8">
+          <div className="space-y-5 sm:space-y-6 ms:mt-0 min-w-0">
             <DashboardStats />
             <AchievementBadges />
           </div>

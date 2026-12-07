@@ -38,11 +38,11 @@ const Register = () => {
 return (
 <>
 <Navbar />
-<div className="min-h-screen flex items-center justify-center px-6 bg-gradient-to-br from-purple-100 to-blue-100 text-center text-md font-semibold">
-  <div className="grid md:grid-cols-2 gap-10 items-center max-w-6xl w-full">
+<div className="min-h-screen flex items-center justify-center px-4 py-8 sm:px-6 bg-gradient-to-br from-purple-100 to-blue-100 text-center text-md font-semibold">
+  <div className="grid md:grid-cols-2 gap-8 ms:gap-10 items-center max-w-6xl w-full">
     
     <div className="text-center md:text-left space-y-6">
-    <h1 className="text-4xl md:text-5xl font-bold text-gray-800 leading-tight">
+    <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 leading-tight">
       Transform your daily habits into an adventure.
       <span className="text-purple-900">Habit Flow</span> is
       here to help level up your life the way you have always wanted.
@@ -51,7 +51,7 @@ return (
       <img
       src={habitFlowAPPIcon}
       alt="HabitFlowAPPIcon"
-      className="w-20 mx:w-24 mx-auto md:mx-0 transform hover:scale-110 transition"
+      className="w-16 sm:w-24 max-auto md:max-0 transform hover:scale-110 transition"
     />
     Build Consistency. Track Progress. Become unstoppable.</p>
     
@@ -59,7 +59,7 @@ return (
   
       <form
         onSubmit={handleSubmit}
-        className=" w-full mx-w-md justify-self-center bg-white shadow-xl rounded-2xl p-8 space-y-5"
+        className=" w-full max-w-md justify-self-center bg-white shadow-xl rounded-2xl p-5 sm:p-8 space-y-5"
       >
             <h2 className="text-2xl font-bold text-center text-purple-900">
               Register
