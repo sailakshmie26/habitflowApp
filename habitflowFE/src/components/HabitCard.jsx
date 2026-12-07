@@ -29,17 +29,18 @@ const HabitCard = () => {
   };
 
 return (
-  <div className="flex items-center justify-between bg-white border border-[#DCE3DC] rounded-xl px-4 py-3">
-  <div className="space-y-3">
-  <h2 className="text-xl font-bold text-purple-900">
+  <div className="w-full bg-white border border-gray-300 rounded-xl p-4 sm:p-5">
+  <h2 className="text-xl font-bold text-purple-900 mb-4">
     My Habits  
   </h2>
 
   {habits.length === 0 ? (
-    <p className="text-grey-500">
+    <p className="text-grey-500 text-sm sm:text-base">
      No habits added yet. Start by adding one! 
     </p>
   ) : (
+    
+
     habits.map((habit) => {
     const doneToday = habit.completedDates.includes(today);
 
@@ -85,9 +86,10 @@ return (
   </div>
     )
     })
-  )}
+  )
+  }
   </div>
-  </div>
+
 );
 }
 
