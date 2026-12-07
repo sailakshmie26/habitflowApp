@@ -70,7 +70,7 @@ const Login = () => {
         onChange={handleInput}
         value={formdata.email}
         name="email"
-        className="w-full max-w-sm justify-self-center bg-white/80 backdrop-blur-md rounded-3xl border border-white/50 p-5 sm:p-8 space-y-5 font-semibold focus:outline-none focus:ring-2 focus:ring-purple-400" 
+        className="w-full p-3 border rounded-lg font-normal focus:outline-none focus:ring-2 focus:ring-purple-400" 
         type="email" placeholder="Email"/>
 
         <input 

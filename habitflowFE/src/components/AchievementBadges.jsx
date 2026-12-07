@@ -1,7 +1,13 @@
 import { useSelector } from "react-redux";
 
 const AchievementBadges = () => {
-  const habits = useSelector((state) => state.habits.habits);
+  const currentUser = useSelector((state) => state.users.loggedinUser);
+
+  const allHabits = useSelector((state) => state.habits.habits);
+
+  const habits = allHabits.filter(
+    (habit) => habit.userInd === currentUser?.id
+  )
 
   let totalCompletions = 0;
   let maxStreak = 0;
@@ -20,9 +26,11 @@ const AchievementBadges = () => {
   if (totalCompletions >= 50) badges.push("👑Habit Master!");
   return (
     <div className="w-full min-w-0 bg-pink-50 p-4 sm:p-5 rounded-xl shadow">
-      <h2 className="font-bold text-xl mb-3 text-purple-900">Achievements</h2>
+      <h2 className="font-bold text-xl mb-3 text-purple-900">
+        Achievements</h2>
       {badges.length === 0 ? (
-        <p className="text-gray-500 text-sm sm:text-base">No badges yet.</p>
+        <p className="text-gray-500 text-sm sm:text-base">
+        No badges yet.</p>
       ) : (
         <div className="flex flex-wrap gap-2">
           {badges.map((badge, index) => (
